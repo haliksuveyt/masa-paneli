@@ -1,6 +1,6 @@
 # Masa Paneli
 
-Eski bir Android telefonu (burada Galaxy S20 FE) Windows PC'nin yanında canlı durum + kontrol ekranı yapar. APK yok, ajan yok: PC'de tek Python dosyası (yalnız standart kütüphane) + küçük bir PowerShell yardımcısı, telefonda Chrome.
+PC başındayken telefonunu (her gün kullandığın telefon da olur, çekmecedeki eski telefon da) Windows PC'nin yanında canlı durum + kontrol ekranına çevirir: saat, CPU/RAM/GPU/ağ, çalan şarkı ve medya tuşları, süreçler, kısayollar. Uygulama kurmak yok: PC'de tek Python dosyası (yalnız standart kütüphane) + küçük bir PowerShell yardımcısı, telefonda tarayıcı (Chrome'da "Uygulamayı yükle" ile tam ekran).
 
 İki sayfa, yana kaydırarak (ya da alttaki noktalarla) geçilir:
 
@@ -11,7 +11,7 @@ Eski bir Android telefonu (burada Galaxy S20 FE) Windows PC'nin yanında canlı 
 
 Dikey ve yatayda ikisi de ekrana kaydırmasız sığar.
 
-**AMOLED koruması:** saf siyah zemin; arayüz 90 sn'de bir birkaç piksel kayar (iz kalmasın); gece modu 23:00–07:00 arası ekranı karartır (düğmeyle oto / açık / kapalı).
+**OLED koruması** (telefon saatlerce açık kalırsa): saf siyah zemin; arayüz 90 sn'de bir birkaç piksel kayar (iz kalmasın); gece modu 23:00–07:00 arası ekranı karartır (düğmeyle oto / açık / kapalı).
 
 **Yapmaz:** Claude kimlik dosyalarını okumaz, oturum dosyalarının içeriğini okumaz (yalnız ad + zaman), izin istemlerine uzaktan cevap vermez, rastgele komut çalıştırmaz.
 
@@ -56,8 +56,8 @@ Kişisel ayarlar `config.local.json`'a (git dışı) yazılır; oradaki alanlar 
 { "phone_urls": ["https://<pc-adı>.<tailnet>.ts.net", "http://100.x.y.z:8765"] }
 ```
 
-## Tema görselleri — `web/tema/`
-Arayüzün arka plan görselleri (`geralt.webp`, `kartal.webp`, `bjk.png`) telif/marka içerdiği için repoda yok; `web/tema/` git dışıdır. Kendi görsellerini aynı adlarla bu klasöre koy; yoksa panel görselsiz ama eksiksiz çalışır.
+## Kendi temanı yap — `web/tema/`
+Varsayılan görünüm amber/siyah "Masa Paneli". `web/tema/` git dışıdır: oraya bir `tema.css` koyarsan varsayılanın üstüne yüklenir (renkler, yazı tipleri, arka plan görselleri; görselleri de aynı klasöre koy, `url("/tema/resim.webp")` ile kullan). Marka adını değiştirmek için: `.brandName{display:none} .brand::after{content:"Benim Panelim"}`. Dosya yoksa varsayılan tema kullanılır.
 
 ## Açılışta başlatma
 Kurulu: `Win+R` → `shell:startup` → **Masa Paneli** kısayolu (`pythonw server\panel.py`, pencere açmaz). Kaldırmak için kısayolu sil. Tailscale panelden sonra açılsa da sunucu 30 sn içinde bağlanır.

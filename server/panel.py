@@ -699,6 +699,8 @@ def make_handler(token, cfg):
             # statik dosyalar (sırrı yok, yetkisiz servis edilir)
             name = "index.html" if u.path in ("/", "") else u.path.lstrip("/")
             f = (WEB / name).resolve()
+            if name == "tema/tema.css" and not f.is_file():  # yerel tema isteğe bağlı
+                return self._send(200, b"", MIME[".css"], {"Cache-Control": "no-cache"})
             if WEB.resolve() not in f.parents or not f.is_file():
                 return self._send(404)
             self._send(200, f.read_bytes(), MIME.get(f.suffix, "application/octet-stream"),
