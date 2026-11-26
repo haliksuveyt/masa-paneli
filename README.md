@@ -1,5 +1,7 @@
 # Masa Paneli
 
+![Masa Paneli: masadaki telefonda canlı PC durumu, saat ve müzik](docs/kapak.jpg)
+
 PC başındayken telefonunu (her gün kullandığın telefon da olur, çekmecedeki eski telefon da) Windows PC'nin yanında canlı durum + kontrol ekranına çevirir: saat, CPU/RAM/GPU/ağ, çalan şarkı ve medya tuşları, süreçler, kısayollar. Uygulama kurmak yok: PC'de tek Python dosyası (yalnız standart kütüphane) + küçük bir PowerShell yardımcısı, telefonda tarayıcı (Chrome'da "Uygulamayı yükle" ile tam ekran).
 
 İki sayfa, yana kaydırarak (ya da alttaki noktalarla) geçilir:
