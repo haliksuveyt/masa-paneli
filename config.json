@@ -1,0 +1,51 @@
+{
+  "port": 8765,
+  "bind_tailscale": true,
+  "local_no_token": true,
+  "art_lookup": true,
+  "phone_urls": [],
+  "shortcuts": [
+    {
+      "id": "spotify",
+      "label": "Spotify",
+      "target": "spotify:",
+      "icon": "spotify",
+      "color": "var(--mint)"
+    },
+    {
+      "id": "explorer",
+      "label": "Gezgin",
+      "target": "explorer.exe",
+      "icon": "folder",
+      "color": "var(--gpu)"
+    },
+    {
+      "id": "taskmgr",
+      "label": "Görev Yön.",
+      "target": "taskmgr.exe",
+      "icon": "chart",
+      "color": "var(--down)"
+    },
+    {
+      "id": "lol",
+      "label": "LoL",
+      "target": "%ProgramData%\\Microsoft\\Windows\\Start Menu\\Programs\\Riot Games\\League of Legends.lnk",
+      "icon": "game",
+      "color": "#c89b3c"
+    },
+    {
+      "id": "terminal",
+      "label": "Terminal",
+      "target": "wt.exe",
+      "icon": "terminal",
+      "color": "var(--ram)"
+    },
+    {
+      "id": "chrome",
+      "label": "Chrome",
+      "target": "chrome.exe",
+      "icon": "globe",
+      "color": "#d0c19c"
+    }
+  ]
+}

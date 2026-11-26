@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Kurt &amp; Kartal · Masa Paneli</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/live.css">
+</head><body>
+<svg class="defs" aria-hidden="true"><defs id="iconDefs"></defs></svg>
+<div id="app">
+<header>
+  <div class="brand"><svg viewBox="0 0 28 28" class="brandMark" aria-hidden="true"><g fill="currentColor" transform="skewY(-15)"><rect x="2" y="14" width="5.5" height="11" rx="1.6"/><rect x="10" y="8" width="5.5" height="17" rx="1.6"/><rect x="18" y="13" width="5.5" height="12" rx="1.6"/></g></svg>Kurt &amp; Kartal</div>
+  <div class="host"><i data-icon="monitor"></i><span id="hostName">PC</span></div>
+  <div class="headEnd"><div class="tabs" role="tablist" aria-label="Sayfa">
+    <button class="modeBtn" role="tab" id="liveTab" aria-controls="live" data-page="0"><i data-icon="wave"></i>Canlı</button>
+    <button class="modeBtn" role="tab" id="sysTab" aria-controls="system" data-page="1"><i data-icon="grid"></i>Sistem</button>
+  </div></div>
+</header>
+<main>
+<section id="live" class="page live" role="tabpanel" aria-labelledby="liveTab">
+  <div class="clockblock">
+    <div class="label"><i data-icon="clock"></i>YEREL SAAT</div>
+    <div class="clock"><span class="hm" id="hm">--:--</span><span class="sec" id="sec">--</span></div>
+    <div class="date" id="date">&nbsp;</div>
+    <div class="substatus">
+      <span><b class="led" id="led"></b><span id="hostPort">bağlanıyor</span></span>
+      <span><i data-icon="uptime"></i> <b id="uptime" style="font-weight:400">-</b></span>
+      <span id="batBox" hidden><i data-icon="battery" class="power"></i><span id="bat">-</span></span>
+    </div>
+  </div>
+  <article class="card media mediaIdle" id="media" aria-label="Medya oynatıcı">
+    <div class="mediaTop">
+      <div class="cover" id="cover">♪</div>
+      <div class="song">
+        <div class="spotify"><span id="appIcon"></span><span id="playState">MEDYA</span></div>
+        <div class="track" id="track">Çalan yok</div>
+        <div class="artist" id="artist">&nbsp;</div>
+        <div class="seek"><span id="elapsed">0:00</span><input class="slider" id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="Şarkı konumu"><span id="duration">0:00</span></div>
+      </div>
+    </div>
+    <div class="mediaBottom">
+      <div class="transport">
+        <button id="prev" aria-label="Önceki parça"><i data-icon="prev"></i></button>
+        <button id="play" class="play" aria-label="Oynat/Duraklat"></button>
+        <button id="next" aria-label="Sonraki parça"><i data-icon="next"></i></button>
+      </div>
+      <div class="volume" id="volBox"><button id="mute" aria-label="Sustur"></button><input class="slider" type="range" id="volume" min="0" max="100" value="0" aria-label="Ses düzeyi"><output id="vol" for="volume">-</output></div>
+    </div>
+  </article>
+  <div class="metrics" id="metrics"></div>
+</section>
+<section class="page system" role="tabpanel" aria-labelledby="sysTab" id="system" hidden>
+  <article class="card box processes">
+    <div class="boxHead"><h2 class="sectionTitle"><i data-icon="layers"></i>Süreçler</h2>
+      <div class="pills" aria-label="Sıralama"><button id="cpuSort" aria-pressed="true">CPU</button><button id="ramSort" aria-pressed="false">RAM</button></div></div>
+    <div id="procList" class="processList"></div>
+  </article>
+  <div class="midCol">
+    <article class="card box sessions"><h2 class="sectionTitle"><i data-icon="terminal"></i>Claude Code</h2><div class="summary" id="ccSummary">-</div><div class="sessionList" id="sessions"></div></article>
+    <article class="card box disks"><h2 class="sectionTitle"><i data-icon="disk"></i>Diskler</h2><div class="diskList" id="disks"></div></article>
+  </div>
+  <div class="rightCol">
+    <article class="card shortcuts"><h2 class="sectionTitle"><i data-icon="launch"></i>Kısayollar</h2><div class="shortGrid" id="apps"></div></article>
+    <article class="card actions"><h2 class="sectionTitle"><i data-icon="tune"></i>Sistem<span class="holdHint">Kilit ve ekran · basılı tut</span></h2><div class="actGrid" id="actions"></div></article>
+  </div>
+</section>
+</main>
+<footer>
+  <span class="row"><i data-icon="pulse"></i>1 sn güncelleme</span>
+  <div class="dots" aria-label="Sayfa seçimi"><button class="dot" data-page="0" aria-label="Canlı sayfası"><i></i></button><button class="dot" data-page="1" aria-label="Sistem sayfası"><i></i></button></div>
+  <span class="row"><i class="sampleDot" id="connDot"></i><span id="connText">bağlanıyor</span></span>
+</footer>
+</div>
+<div class="notice" id="notice" hidden><i data-icon="offline"></i>PC'ye ulaşılamıyor · son veri <span id="lastSeen">-</span></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<div class="shade" id="auth" hidden><section class="dialog pairBox" role="dialog" aria-modal="true" aria-labelledby="pairTitle">
+  <div class="modalHead"><h2 id="pairTitle">Telefonu eşle</h2></div>
+  <p>Bilgisayarda <b>eslestir.cmd</b>'ye çift tıkla, çıkan 6 haneli kodu gir.</p>
+  <form id="pairForm" autocomplete="off">
+    <input id="pairCode" aria-label="6 haneli eşleme kodu" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="------">
+    <button class="primary" style="min-height:48px">Eşle</button>
+    <span class="summary" id="pairMsg" role="status"></span>
+  </form>
+</section></div>
+<script src="/app.js"></script>
+</body></html>

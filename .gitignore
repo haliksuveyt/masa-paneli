@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.log
+config.local.json
+web/tema/*
+!web/tema/.gitkeep
